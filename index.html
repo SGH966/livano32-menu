@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/logo.png">
+<title>Livano32 menu</title>
+<meta name="description" content="منيو ليفانو 32: بيتزا نابولي وباستا إيطالية في الرياض. Livano 32 menu: Neapolitan pizza and Italian pasta in Riyadh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#fdfbf5,#fdfbf5);--card:light-dark(#ffffff,#ffffff);--card2:light-dark(#efe5cc,#2a3218);
+--ink:light-dark(#1f2412,#f3ecd8);--mute:light-dark(#6b6a55,#b9b49a);--line:light-dark(#e2d7ba,#3a4424);
+--olive:#4f5f1d;--olive2:light-dark(#3f4c16,#8ea33f);--red:#c3242f;--green:#1f7a3a;--pill:light-dark(#e9e0c6,#2a3218)}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:70px}
+button{font:inherit;color:inherit;cursor:pointer}
+.it{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500}
+header.top{background:var(--olive);color:#f6f0e1;padding:10px 14px;display:flex;align-items:center;gap:10px}
+header.top button{background:#fff2;border:0;border-radius:10px;width:44px;height:44px;display:grid;place-items:center}
+header.top .hours{flex:1;background:#fff;color:#2a3110;border-radius:10px;padding:5px 12px;line-height:1.3;font-size:13px}
+header.top .hours b{display:block;font-size:14px}
+header.top .lang{width:auto;padding:0 14px;font-weight:700;font-size:15px;background:#fff;color:var(--olive);border-radius:10px;height:44px}
+.hero{text-align:center;padding:18px 16px 8px}
+.badge{display:inline-block;background:#f6efdc;border-radius:24px;padding:14px 22px 10px;box-shadow:0 6px 24px #0002}
+.badge img{width:min(260px,62vw);display:block}
+.flag{display:flex;height:5px;width:120px;margin:14px auto 8px;border-radius:3px;overflow:hidden}
+.flag i{flex:1}.flag i:nth-child(1){background:var(--green)}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:var(--red)}
+.hero h1{font-size:26px;line-height:1.15;margin:4px 0 2px;color:var(--olive2)}
+.hero p{margin:0;color:var(--mute);font-size:15px}
+nav.cats{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--line)}
+nav.cats .scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.cats .scroll::-webkit-scrollbar{display:none}
+nav.cats a{flex:none;text-decoration:none;color:var(--ink);background:var(--pill);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav.cats a.on{background:var(--olive);color:#f6f0e1}
+main{max-width:1100px;margin:auto;padding:0 12px 30px}
+section{padding-top:22px}
+section h2{display:flex;align-items:baseline;gap:10px;margin:0;font-size:24px;color:var(--olive2)}
+section h2 .it{font-size:16px;color:#9a7d2c}
+section .intro{margin:2px 0 0;color:var(--mute);font-size:14px}
+.grid{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:start;padding:0;display:flex;flex-direction:column}
+.card .ph{background:var(--card2);display:grid;place-items:center;aspect-ratio:16/10}
+.card .ph img{height:88%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 6px 10px #0003)}
+.card .meta{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.card .nm{flex:1;line-height:1.25}
+.card .nm b{display:block;font-size:17px}
+.card .nm span{font-size:13px;color:var(--mute)}
+.price{flex:none;background:var(--olive);border-radius:9px;padding:4px 10px;font-weight:800;color:#fff;font-size:16px;white-space:nowrap}
+.price small{font-weight:600;color:#fff;opacity:.85;font-size:12px;margin-inline-start:3px}
+.cal{margin:4px 0 0!important;font-size:12px!important;font-weight:700;color:var(--olive2)!important}
+.offers{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.offer{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:start;align-items:center}
+.offer img{width:92px;height:92px;border-radius:12px;object-fit:cover;flex:none}
+.offer .nm{flex:1}
+.offer .nm b{font-size:17px;display:block;line-height:1.3}
+.offer .nm p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
+.offer img.rd{object-fit:contain;background:var(--card2);padding:6px;box-sizing:border-box}
+.offer .tx{width:92px;height:92px;border-radius:12px;flex:none;background:var(--card2);display:grid;place-items:center;text-align:center;padding:6px;box-sizing:border-box;font:italic 600 14px/1.2 'Playfair Display',serif;color:var(--olive)}
+.offer img.dr{object-fit:contain;background:#fff;border:1px solid var(--line)}
+section h3.sub{margin:16px 0 0;font-size:16px;color:var(--mute)}
+.list{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 14px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.row .nm{flex:1;line-height:1.25}.row .nm span{font-size:13px;color:var(--mute);display:block}
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+footer{background:var(--olive);color:#f6f0e1;margin-top:30px;padding:26px 16px 30px}
+footer .in{max-width:1100px;margin:auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+footer h3{margin:0 0 6px;font-size:17px}
+footer p{margin:0 0 4px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#fff2;border-radius:999px;padding:4px 12px;font-size:14px}
+.apps{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.apps a{background:#f6f0e1;color:var(--olive);text-decoration:none;font-weight:800;border-radius:999px;padding:8px 16px;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.apps a::after{content:'\2197';font-size:13px;opacity:.7}
+[dir=rtl] .apps a::after{content:'\2196'}
+.apps.contact{margin:2px 0 10px}.apps.contact a::after{content:none}
+.apps a.wa{background:#25d366;color:#fff}
+.apps .copyn{background:transparent;color:#f6f0e1;border:1.5px solid #f6f0e1aa;border-radius:999px;padding:8px 16px;font:700 15px Cairo,sans-serif;cursor:pointer;min-height:40px}
+.cnote{font-size:14px;min-height:0;margin:0}.cnote:empty{display:none}
+.apps a.sc{background:#fffc00;color:#111}
+.apps a.tt{background:#111;color:#fff}
+.apps a:active{transform:scale(.97)}
+.inapps a{color:var(--olive);font-weight:700}
+.soon{display:inline-block;margin-top:8px;border:1px dashed #f6f0e199;border-radius:10px;padding:4px 10px;font-size:13px}
+footer .copy{max-width:1100px;margin:18px auto 0;font-size:13px;opacity:.75}
+footer .rights{margin-top:6px;text-align:center}
+dialog{border:0;padding:0;border-radius:20px 20px 0 0;width:min(560px,100%);max-height:88vh;margin:auto auto 0;background:var(--bg);color:var(--ink)}
+@media(min-width:700px){dialog{border-radius:20px;margin:auto}}
+dialog::backdrop{background:#0008}
+dialog .ph{background:var(--card2);display:grid;place-items:center;padding:18px;position:relative}
+dialog .ph img{width:min(300px,70vw);aspect-ratio:1;object-fit:contain}
+dialog .ph img.sq{border-radius:16px;object-fit:cover}
+dialog .x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:0;background:#0006;color:#fff;font-size:22px}
+dialog .bd{padding:16px 18px 22px}
+dialog .hd{display:flex;align-items:flex-start;gap:10px}
+dialog h3{margin:0;font-size:22px;line-height:1.25;flex:1}
+dialog h3 span{display:block;font-size:15px;color:var(--mute)}
+dialog .ar{margin:12px 0 4px;font-size:16px}
+dialog .en{margin:0;font-size:15px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button id="info" data-aria="info"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="hours"><b data-t="open"></b></div>
+  <button id="lang" class="lang" lang="en">English</button>
+</header>
+<div class="hero">
+  <div class="badge"><img src="img/logo.png" alt="Livano 32 ليفانو32 Pizza Napoletana & Pasta Italiana"></div>
+  <div class="flag"><i></i><i></i><i></i></div>
+  <h1 data-t="slogan"></h1>
+  <p data-t="sub"></p>
+</div>
+<nav class="cats"><div class="scroll" id="tabs"></div></nav>
+<main id="menu"></main>
+<footer>
+  <div class="in">
+    <div><h3 data-t="orderApps"></h3><p data-t="search"></p>
+      <div class="apps" id="apps"></div>
+      <div class="soon" data-t="soon"></div></div>
+    <div><h3 data-t="contact"></h3><p dir="ltr" style="text-align:start;font-size:20px;font-weight:800">050 465 0084</p>
+      <p class="cnote" id="cnote" aria-live="polite"></p>
+      <div class="apps contact"><a class="call" href="tel:+966504650084" data-t="call"></a><button type="button" class="copyn" id="copyNum" data-t="copyNum"></button><a class="wa" href="https://wa.me/966504650084" target="_blank" rel="noopener" data-t="whatsapp"></a></div>
+      <p data-t="addr"></p></div>
+    <div><h3 data-t="follow"></h3>
+      <div class="apps social"><a class="sc" href="https://snapchat.com/t/BAnXJp04" target="_blank" rel="noopener" data-t="snap"></a><a class="tt" href="https://www.tiktok.com/@.32.livano32" target="_blank" rel="noopener" data-t="tiktok"></a></div></div>
+    <div><h3 data-t="why"></h3>
+      <div class="chips" data-t="trust"></div>
+      <p style="margin-top:10px" data-t="rating"></p></div>
+  </div>
+  <div class="copy" data-t="prices"></div>
+  <div class="copy rights" data-t="rights"></div>
+</footer>
+<dialog id="dlg" aria-label="تفاصيل الصنف"></dialog>
+<dialog id="infoDlg" aria-label="معلومات المطعم"></dialog>
+<script>
+{
+const M=[
+{id:'pizza',ar:'البيتزا',en:'Pizza',introAr:'عجينة نابولي مخمّرة حتى 72 ساعة، تُخبز على الطريقة الإيطالية',introEn:'Neapolitan dough fermented for up to 72 hours, baked the Italian way',items:[
+['بيتزا مارغريتا','Margherita',33,'pz_margherita',"صلصة طماطم ليفانو الخاصة مع جبنة البوفالا والريحان.","Livano's special tomato sauce with buffalo cheese and basil.",920],
+['بيتزا بيبروني','Pepperoni',33,'pz_pepperoni',"بيتزا نابوليتان كلاسيكية مع شرائح بيبروني.","Classic Neapolitan pizza with pepperoni slices.",980],
+['بيتزا الخضار المشوي','Grilled Veggie',33,'pz_veggie',"صلصة طماطم وموزريلا مع الفطر والفلفل الملون المشوي والريحان ورشة بارميزان.","Tomato sauce and mozzarella with mushrooms, grilled bell peppers, basil and a sprinkle of parmesan.",950],
+['بيتزا دجاج مشوي','Grilled Chicken',35,'pz_grilled_chicken',"بيتزا الدجاج المشوي مع الصلصة البيضاء الخاصة بليفانو.","Grilled chicken pizza with Livano's special white sauce.",977],
+['بيتزا دجاج رانش','Chicken Ranch',35,'pz_ranch',"صلصة طماطم وموزريلا مع الدجاج المشوي وصوص الرانش.","Tomato sauce and mozzarella with grilled chicken and ranch sauce.",1150],
+['بيتزا دجاج مسخّن','Musakhan Chicken',35,'pz_musakhan',"بيتزا الدجاج بالسماق تقدم مع الصلصة البيضاء ورشة بارميزان.","Chicken pizza with sumac, served with white sauce and a sprinkle of parmesan.",960],
+['بيتزا بيستو','Pesto',39,'pz_pesto',"بيتزا بصوص الريحان الطازج مع رشة الجبنة الموزريلا والطماطم الكرزية.","Pizza with fresh basil sauce, a sprinkle of mozzarella and cherry tomatoes.",980],
+['بيتزا بوراتا','Burrata',40,'pz_burrata',"البوراتا الطازجة تقدم مع صلصة الطماطم الخاصة مع كرات الطماطم الحلوة والجرجير.","Fresh burrata served with our special tomato sauce, sweet cherry tomatoes and rocket.",890],
+['بيتزا ترافل','Truffle',44,'pz_truffle',"بيتزا الترافل الخاصة بخلطة ليفانو.","Truffle pizza made with Livano's special blend.",780]]},
+{id:'pasta',ar:'الباستا والريزوتو',en:'Pasta & Risotto',items:[
+['سباغيتي','Spaghetti',26,'pa_spaghetti',"سباغيتي تقدم مع صلصة ليفانو بولونيز الخاصة.","Spaghetti served with Livano's special bolognese sauce.",990],
+['فوتتشيني','Fettuccine',28,'pa_fettuccine',"فوتتشيني بصوص ليفانو والكريمة الغنية بالأعشاب الإيطالية مع قطع الدجاج.","Fettuccine in Livano sauce and rich cream with Italian herbs and pieces of chicken.",850],
+['لازانيا','Lasagna',28,'pa_lasagna',"طبقات المعكرونة تحضر يومياً طازجة في مطبخ ليفانو ومحشوة باللحم البقري المفروم والصلصة البيضاء مغطاة بالجبنة والصلصة الحمراء.","Layers of pasta made fresh daily in Livano's kitchen, filled with minced beef and white sauce, topped with cheese and red sauce.",1090],
+['باستا بيني','Penne',30,'pa_penne',"بيني باستا تقدم مع صلصة ليفانو الخاصة مع الدجاج ورشة جبنة البارميزان.","Penne served with Livano's special sauce, chicken and a sprinkle of parmesan.",892],
+['ريزوتو بالمشروم','Mushroom Risotto',30,'pa_mushroom',"رز إيطالي يقدم مع فطر فاخر وصوص ليفانو الخاص ورشة من البارميزان.","Italian rice with premium mushrooms, Livano's special sauce and a sprinkle of parmesan.",746],
+['ريزوتو زعفران','Saffron Risotto',34,'pa_saffron',"رز إيطالي يقدم مع صلصة ليفانو الخاصة بالزعفران تقدم مع الشريمب.","Italian rice with Livano's special saffron sauce, served with shrimp.",780]]},
+{id:'salads',ar:'السلطات',en:'Salads',items:[
+['سلطة سيزر','Caesar Salad',25,'pa_caesar',"مزيجنا الكلاسيكي من الخس مع الدجاج المشوي الطازج مع صوص ليفانو الخاص.","Our classic mix of lettuce with fresh grilled chicken and Livano's special sauce.",415],
+['سلطة بوراتا','Burrata Salad',30,'pa_burrata_salad',"جبنة البوراتا تقدم مع خلطة الطماطم والبيستو الخاصة.","Burrata served with tomatoes and our special pesto.",382]]},
+{id:'offers',ar:'العروض',en:'Offers',introAr:'يوميًا من 12 ظهرًا حتى 5 مساءً',introEn:'Daily, 12 pm to 5 pm',offers:[
+['كومبو البيتزا','Pizza Combo',40,'of_combo_pizza','بيتزا مارغريتا أو بيبروني أو الخضار المشوي + بطاطس + مشروب من اختيارك','Margherita, Pepperoni or Grilled Veggie pizza + fries + a drink of your choice'],
+['كومبو الباستا','Pasta Combo',37,'of_combo_pasta','بيني أو فوتتشيني + بطاطس + مشروب من اختيارك','Penne or Fettuccine + fries + a drink of your choice'],
+['كومبو الريزوتو','Risotto Combo',30,'of_combo_risotto','ريزوتو زعفران أو مشروم + مشروب من اختيارك','Saffron or Mushroom Risotto + a drink of your choice'],
+['عرض اللمّة','Gathering Deal',99,'of_lamma','أي بيتزا من اختيارك + 2 باستا (بيني أو فوتتشيني) + بطاطس + 2 مشروب','Any pizza + 2 pastas (Penne or Fettuccine) + fries + 2 drinks'],
+['عرض العائلة','Family Deal',170,'of_family','2 بيتزا من اختيارك + 2 باستا أو ريزوتو + سلطة سيزر + بطاطس + تيراميسو + 3 مشروبات','2 pizzas + 2 pastas or risottos + Caesar salad + fries + tiramisu + 3 drinks']]},
+{id:'sides',ar:'أطباق جانبية',en:'Sides',items:[
+['بطاطس','Fries',10,'sd_fries','بطاطس مقلية ذهبية.','Golden fries.'],
+['بطاطس ترافل','Truffle Fries',18,'sd_truffle_fries','بطاطس بنكهة الترافل.','Fries with truffle flavour.']]},
+{id:'dolci',ar:'الحلويات',en:'Desserts',items:[
+['تيراميسو','Tiramisu',20,'sd_tiramisu',"طبقات البسكويت مع الكريمة والقهوة مع رشة الكاكاو.","Layers of biscuit with cream and coffee, finished with a dusting of cocoa.",648]]},
+{id:'drinks',ar:'المشروبات والإضافات',en:'Drinks & Extras',lists:[
+[['المشروبات','Drinks'],[['كوكاكولا','Coca-Cola',3,'dr_cola'],['كوكاكولا دايت','Diet Coke',3,'dr_diet'],['كوكاكولا زيرو','Coca-Cola Zero',3,'dr_zero'],['فانتا برتقال','Fanta Orange',3,'dr_fanta'],['سبرايت','Sprite',3,'dr_sprite'],['ماء','Water',1,'dr_water']]],
+[['إضافات','Extras'],[['صوص ترافل','Truffle sauce',5,'sc_truffle'],['صوص بيستو','Pesto sauce',5,'sc_pesto'],['عسل حار','Hot honey',5,'sc_honey'],['زيادة دجاج','Extra chicken',5],['زيادة شرمب','Extra shrimp',5]]]]}
+];
+const T={
+ar:{open:'مفتوح يوميًا من 11 صباحًا حتى 3 فجرًا',slogan:'بيتزا نابولي عالحطب',sub:'من قلب نابولي إلى قلب الرياض',
+orderApps:'اطلبنا من تطبيقك المفضّل',search:'اضغط على التطبيق لفتح صفحة المطعم:',apps:['هنقرستيشن','كيتا','جاهز'],soon:'قريبًا: توصيل مباشر من المطعم',
+contact:'للطلب والاستفسار',follow:'تابعنا',snap:'سناب شات',tiktok:'تيك توك',call:'اتصال',whatsapp:'واتساب',copyNum:'نسخ الرقم',copied:'تم نسخ الرقم، الصقه في تطبيق الهاتف للاتصال',copyFail:'الرقم: 050 465 0084',addr:'السويدي الغربي، طريق المدينة المنورة، بجانب شاورما رايق',why:'ليش ليفانو 32؟',
+trust:['تخمير حتى 72 ساعة','طحين إيطالي فاخر','موزاريلا حقيقية','باستا إيطالية 100%'],rating:'★ تقييمنا 4.7 على خرائط Google',
+prices:'الأسعار بالريال السعودي',rights:'جميع الحقوق محفوظة SGH.TICH',cur:'ر.س',kcal:'سعرة حرارية',info:'معلومات المطعم',close:'إغلاق',details:'تفاصيل الصنف',
+hoursL:'ساعات العمل:',hoursV:'يوميًا من 11 صباحًا حتى 3 فجرًا',orderL:'للطلب:',locL:'الموقع:',appsL:'اطلبنا من:',name:'ليفانو 32',other:'English',otherLang:'en'},
+en:{open:'Open daily, 11 am to 3 am',slogan:'Wood-fired Neapolitan pizza',sub:'From the heart of Naples to the heart of Riyadh',
+orderApps:'Order from your favourite app',search:'Tap an app to open our page:',apps:['HungerStation','Keeta','Jahez'],soon:'Coming soon: direct delivery from the restaurant',
+contact:'Orders and enquiries',follow:'Follow us',snap:'Snapchat',tiktok:'TikTok',call:'Call',whatsapp:'WhatsApp',copyNum:'Copy number',copied:'Number copied. Paste it in your phone app to call.',copyFail:'The number is 050 465 0084',addr:'Al Suwaidi Al Gharbi, Madinah Road, next to Shawarma Rayeq',why:'Why Livano 32?',
+trust:['Fermented up to 72 hours','Premium Italian flour','Real mozzarella','100% Italian pasta'],rating:'★ Rated 4.7 on Google Maps',
+prices:'Prices in Saudi riyals',rights:'All rights reserved SGH.TICH',cur:'SAR',kcal:'kcal',info:'Restaurant info',close:'Close',details:'Item details',
+hoursL:'Hours:',hoursV:'Daily, 11 am to 3 am',orderL:'Phone:',locL:'Location:',appsL:'Order on:',name:'Livano 32',other:'عربي',otherLang:'ar'}};
+let lang='ar';try{const v=localStorage.getItem('livano32-lang');if(v==='en'||v==='ar')lang=v}catch(e){}
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const all={};let spy=null;
+const dlg=document.getElementById('dlg'),info=document.getElementById('infoDlg');
+const APPS=['https://hungerstation.go.link/?c=SA&s=c&v=109653&so=mls&adj_t=1sdhhuza_1spi9ypp&adj_og_title=%D9%84%D9%8A%D9%81%D8%A7%D9%86%D9%88+32+%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%D8%B1%D9%8A%D8%A7&adj_og_image=https://hungerstation.dhmedia.io/image/vg-profile/brandAsset/listing/me01-prd/a6fad00e-2123-4423-b015-f9827603c3bd','https://url.mykeeta.com/kSnjDtIz','https://jahez.go.link/gBzCF'];
+const appLinks=t=>t.apps.map((n,i)=>`<a href="${esc(APPS[i])}" target="_blank" rel="noopener">${esc(n)}</a>`);
+document.addEventListener('click',e=>{const b=e.target.closest('#copyNum');if(!b)return;const t=T[lang],n=document.getElementById('cnote');
+ const done=ok=>{n.textContent=ok?t.copied:t.copyFail;clearTimeout(n._t);n._t=setTimeout(()=>n.textContent='',6000)};
+ try{navigator.clipboard.writeText('0504650084').then(()=>done(true),()=>done(false))}catch(_){done(false)}});
+function render(){
+  const t=T[lang],A=lang==='ar',pick=(a,e)=>A?a:e;
+  document.documentElement.lang=lang;document.documentElement.dir=A?'rtl':'ltr';
+  document.title=A?'منيو ليفانو 32':'Livano 32 menu';
+  const price=p=>`<span class="price">${p} <small>${t.cur}</small></span>`;
+  const cal=c=>typeof c==='number'?`<p class="cal">${c} ${t.kcal}</p>`:'';
+  document.getElementById('apps').innerHTML=appLinks(t).join('');
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=t[el.dataset.t];el.innerHTML=Array.isArray(v)?v.map(x=>`<span>${esc(x)}</span>`).join(''):esc(v)});
+  document.getElementById('info').setAttribute('aria-label',t.info);
+  dlg.setAttribute('aria-label',t.details);info.setAttribute('aria-label',t.info);
+  const lb=document.getElementById('lang');lb.textContent=t.other;lb.lang=t.otherLang;
+  lb.setAttribute('aria-label',A?'View the menu in English':'عرض المنيو بالعربي');
+  document.getElementById('tabs').innerHTML=M.map(s=>`<a href="#${s.id}" data-id="${s.id}">${pick(s.ar,s.en)}</a>`).join('');
+  document.getElementById('menu').innerHTML=M.map(s=>{
+    const intro=pick(s.introAr,s.introEn);
+    const head=`<h2>${pick(s.ar,s.en)}</h2>${intro?`<p class="intro">${intro}</p>`:''}`;
+    let body='';
+    if(s.items) body=`<div class="offers">${s.items.map((it,i)=>{const k=s.id+i;all[k]={nm:pick(it[0],it[1]),ds:pick(it[4],it[5]),p:it[2],img:`img/${it[3]}.webp`,sq:false,c:it[6]};return `<button class="offer" data-k="${k}"><img class="rd" loading="lazy" src="img/${it[3]}.webp" alt=""><div class="nm"><b>${all[k].nm}</b><p>${all[k].ds}</p>${cal(it[6])}</div>${price(it[2])}</button>`}).join('')}</div>`;
+    if(s.offers) body=`<div class="offers">${s.offers.map((it,i)=>{const k=s.id+i;all[k]={nm:pick(it[0],it[1]),ds:pick(it[4],it[5]),p:it[2],img:`img/${it[3]}.jpg`,sq:true};return `<button class="offer" data-k="${k}"><img loading="lazy" src="img/${it[3]}.jpg" alt=""><div class="nm"><b>${all[k].nm}</b><p>${all[k].ds}</p></div>${price(it[2])}</button>`}).join('')}</div>`;
+    if(s.lists) body=s.lists.map(([tt,rows])=>`<h3 class="sub">${pick(tt[0],tt[1])}</h3><div class="offers">${rows.map(r=>`<div class="offer">${r[3]?`<img class="dr" loading="lazy" src="img/${r[3]}.jpg" alt="">`:`<div class="tx">${r[1]}</div>`}<div class="nm"><b>${pick(r[0],r[1])}</b></div>${price(r[2])}</div>`).join('')}</div>`).join('');
+    return `<section id="${s.id}">${head}${body}</section>`;
+  }).join('');
+  dlg.__price=price;dlg.__cal=cal;
+  const tabs=[...document.querySelectorAll('#tabs a')];
+  if(spy)spy.disconnect();
+  spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){tabs.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id));const a=tabs.find(a=>a.dataset.id===e.target.id);a&&a.scrollIntoView({block:'nearest',inline:'center'})}},{rootMargin:'-80px 0px -65% 0px'});
+  document.querySelectorAll('main section').forEach(x=>spy.observe(x));
+  tabs[0].classList.add('on');
+}
+document.getElementById('menu').addEventListener('click',e=>{
+  const b=e.target.closest('[data-k]');if(!b)return;const it=all[b.dataset.k];const t=T[lang];
+  dlg.innerHTML=`<div class="ph"><img class="${it.sq?'sq':''}" src="${it.img}" alt=""><button class="x" aria-label="${t.close}">×</button></div><div class="bd"><div class="hd"><h3>${it.nm}</h3>${dlg.__price(it.p)}</div><p class="ar">${it.ds}</p>${dlg.__cal(it.c)}</div>`;
+  dlg.showModal();
+});
+document.getElementById('info').onclick=()=>{
+  const t=T[lang];
+  info.innerHTML=`<div class="ph"><img class="sq" style="object-fit:contain;background:#f6efdc;padding:10px" src="img/logo.png" alt="Livano 32"><button class="x" aria-label="${t.close}">×</button></div><div class="bd"><h3>${t.name}<span class="it">Pizza Napoletana &amp; Pasta Italiana</span></h3><p class="ar">${esc(t.sub)}.</p><p class="ar"><b>${t.hoursL}</b> ${t.hoursV}</p><p class="ar"><b>${t.orderL}</b> <span dir="ltr">050 465 0084</span> · <span class="inapps"><a href="tel:+966504650084">${t.call}</a>${A2(', ')}<a href="https://wa.me/966504650084" target="_blank" rel="noopener">${t.whatsapp}</a></span></p><p class="ar"><b>${t.locL}</b> ${esc(t.addr)}</p><p class="ar"><b>${t.appsL}</b> <span class="inapps">${appLinks(t).join(A2(', '))}</span></p></div>`;
+  info.showModal();
+};
+function A2(sep){return lang==='ar'?'، ':sep}
+for(const d of [dlg,info]) d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x'))d.close()});
+document.getElementById('lang').onclick=()=>{
+  lang=lang==='ar'?'en':'ar';try{localStorage.setItem('livano32-lang',lang)}catch(e){}
+  if(dlg.open)dlg.close();if(info.open)info.close();
+  render();window.scrollTo({top:0});
+};
+render();
+}
+</script>
+</body>
+</html>
