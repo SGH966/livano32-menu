@@ -41,6 +41,11 @@ section{padding-top:22px}
 section h2{display:flex;align-items:baseline;gap:10px;margin:0;font-size:24px;color:var(--olive2)}
 section h2 .it{font-size:16px;color:#9a7d2c}
 section .intro{margin:2px 0 0;color:var(--mute);font-size:14px}
+.lunchnote{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0;background:#fbe9e7;border:1.5px solid #c62828;color:#b71c1c;border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px}
+.lunchnote .st{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;color:#fff;background:#8d8d8d}
+.lunchnote .st.on{background:#2e7d32}.lunchnote .st.off{background:#c62828}
+.lbadge{display:inline-block;margin:0 0 4px;background:#c62828;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;line-height:1.6}
+.offer.lunch{border:1.5px solid #c62828;background:#fffaf9}
 .grid{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:start;padding:0;display:flex;flex-direction:column}
 .card .ph{background:var(--card2);display:grid;place-items:center;aspect-ratio:16/10}
@@ -162,10 +167,10 @@ const M=[
 {id:'salads',ar:'السلطات',en:'Salads',items:[
 ['سلطة سيزر','Caesar Salad',25,'pa_caesar',"مزيجنا الكلاسيكي من الخس مع الدجاج المشوي الطازج مع صوص ليفانو الخاص.","Our classic mix of lettuce with fresh grilled chicken and Livano's special sauce.",415],
 ['سلطة بوراتا','Burrata Salad',30,'pa_burrata_salad',"جبنة البوراتا تقدم مع خلطة الطماطم والبيستو الخاصة.","Burrata served with tomatoes and our special pesto.",382]]},
-{id:'offers',ar:'العروض',en:'Offers',introAr:'يوميًا من 12 ظهرًا حتى 5 مساءً',introEn:'Daily, 12 pm to 5 pm',offers:[
-['كومبو البيتزا','Pizza Combo',40,'of_combo_pizza','بيتزا مارغريتا أو بيبروني أو الخضار المشوي + بطاطس + مشروب من اختيارك','Margherita, Pepperoni or Grilled Veggie pizza + fries + a drink of your choice'],
-['كومبو الباستا','Pasta Combo',37,'of_combo_pasta','بيني أو فوتتشيني + بطاطس + مشروب من اختيارك','Penne or Fettuccine + fries + a drink of your choice'],
-['كومبو الريزوتو','Risotto Combo',30,'of_combo_risotto','ريزوتو زعفران أو مشروم + مشروب من اختيارك','Saffron or Mushroom Risotto + a drink of your choice'],
+{id:'offers',ar:'العروض',en:'Offers',offers:[
+['كومبو البيتزا','Pizza Combo',40,'of_combo_pizza','بيتزا مارغريتا أو بيبروني أو الخضار المشوي + بطاطس + مشروب من اختيارك','Margherita, Pepperoni or Grilled Veggie pizza + fries + a drink of your choice',1],
+['كومبو الباستا','Pasta Combo',37,'of_combo_pasta','بيني أو فوتتشيني + بطاطس + مشروب من اختيارك','Penne or Fettuccine + fries + a drink of your choice',1],
+['كومبو الريزوتو','Risotto Combo',30,'of_combo_risotto','ريزوتو زعفران أو مشروم + مشروب من اختيارك','Saffron or Mushroom Risotto + a drink of your choice',1],
 ['عرض اللمّة','Gathering Deal',99,'of_lamma','أي بيتزا من اختيارك + 2 باستا (بيني أو فوتتشيني) + بطاطس + 2 مشروب','Any pizza + 2 pastas (Penne or Fettuccine) + fries + 2 drinks'],
 ['عرض العائلة','Family Deal',170,'of_family','2 بيتزا من اختيارك + 2 باستا أو ريزوتو + سلطة سيزر + بطاطس + تيراميسو + 3 مشروبات','2 pizzas + 2 pastas or risottos + Caesar salad + fries + tiramisu + 3 drinks']]},
 {id:'sides',ar:'أطباق جانبية',en:'Sides',items:[
@@ -179,13 +184,13 @@ const M=[
 ];
 const T={
 ar:{open:'مفتوح يوميًا من 11 صباحًا حتى 3 فجرًا',slogan:'بيتزا نابولي عالحطب',sub:'من قلب نابولي إلى قلب الرياض',
-orderApps:'اطلبنا من تطبيقك المفضّل',search:'اضغط على التطبيق لفتح صفحة المطعم:',apps:['هنقرستيشن','كيتا','جاهز'],soon:'قريبًا: توصيل مباشر من المطعم',
+orderApps:'اطلبنا من تطبيقك المفضّل',search:'اضغط على التطبيق لفتح صفحة المطعم:',apps:['هنقرستيشن','كيتا','جاهز','نينجا'],lunchNote:'عروض الغداء متاحة يوميًا من 12 ظهرًا إلى 5 مساءً فقط',lunchBadge:'عرض غداء · 12 ظهرًا - 5 مساءً',lunchOn:'متاح الآن',lunchOff:'غير متاح الآن',soon:'قريبًا: توصيل مباشر من المطعم',
 contact:'للطلب والاستفسار',follow:'تابعنا',snap:'سناب شات',tiktok:'تيك توك',call:'اتصال',whatsapp:'واتساب',copyNum:'نسخ الرقم',copied:'تم نسخ الرقم، الصقه في تطبيق الهاتف للاتصال',copyFail:'الرقم: 050 465 0084',addr:'السويدي الغربي، طريق المدينة المنورة، بجانب شاورما رايق',why:'ليش ليفانو 32؟',
 trust:['تخمير حتى 72 ساعة','طحين إيطالي فاخر','موزاريلا حقيقية','باستا إيطالية 100%'],rating:'★ تقييمنا 4.7 على خرائط Google',
 prices:'الأسعار بالريال السعودي',rights:'جميع الحقوق محفوظة SGH.TICH',cur:'ر.س',kcal:'سعرة حرارية',info:'معلومات المطعم',close:'إغلاق',details:'تفاصيل الصنف',
 hoursL:'ساعات العمل:',hoursV:'يوميًا من 11 صباحًا حتى 3 فجرًا',orderL:'للطلب:',locL:'الموقع:',appsL:'اطلبنا من:',name:'ليفانو 32',other:'English',otherLang:'en'},
 en:{open:'Open daily, 11 am to 3 am',slogan:'Wood-fired Neapolitan pizza',sub:'From the heart of Naples to the heart of Riyadh',
-orderApps:'Order from your favourite app',search:'Tap an app to open our page:',apps:['HungerStation','Keeta','Jahez'],soon:'Coming soon: direct delivery from the restaurant',
+orderApps:'Order from your favourite app',search:'Tap an app to open our page:',apps:['HungerStation','Keeta','Jahez','Ninja'],lunchNote:'Lunch offers are available daily from 12 pm to 5 pm only',lunchBadge:'Lunch offer · 12 pm - 5 pm',lunchOn:'Available now',lunchOff:'Not available now',soon:'Coming soon: direct delivery from the restaurant',
 contact:'Orders and enquiries',follow:'Follow us',snap:'Snapchat',tiktok:'TikTok',call:'Call',whatsapp:'WhatsApp',copyNum:'Copy number',copied:'Number copied. Paste it in your phone app to call.',copyFail:'The number is 050 465 0084',addr:'Al Suwaidi Al Gharbi, Madinah Road, next to Shawarma Rayeq',why:'Why Livano 32?',
 trust:['Fermented up to 72 hours','Premium Italian flour','Real mozzarella','100% Italian pasta'],rating:'★ Rated 4.7 on Google Maps',
 prices:'Prices in Saudi riyals',rights:'All rights reserved SGH.TICH',cur:'SAR',kcal:'kcal',info:'Restaurant info',close:'Close',details:'Item details',
@@ -194,7 +199,9 @@ let lang='ar';try{const v=localStorage.getItem('livano32-lang');if(v==='en'||v==
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const all={};let spy=null;
 const dlg=document.getElementById('dlg'),info=document.getElementById('infoDlg');
-const APPS=['https://hungerstation.go.link/?c=SA&s=c&v=109653&so=mls&adj_t=1sdhhuza_1spi9ypp&adj_og_title=%D9%84%D9%8A%D9%81%D8%A7%D9%86%D9%88+32+%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%D8%B1%D9%8A%D8%A7&adj_og_image=https://hungerstation.dhmedia.io/image/vg-profile/brandAsset/listing/me01-prd/a6fad00e-2123-4423-b015-f9827603c3bd','https://url.mykeeta.com/kSnjDtIz','https://jahez.go.link/gBzCF'];
+const APPS=['https://hungerstation.go.link/?c=SA&s=c&v=109653&so=mls&adj_t=1sdhhuza_1spi9ypp&adj_og_title=%D9%84%D9%8A%D9%81%D8%A7%D9%86%D9%88+32+%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%D8%B1%D9%8A%D8%A7&adj_og_image=https://hungerstation.dhmedia.io/image/vg-profile/brandAsset/listing/me01-prd/a6fad00e-2123-4423-b015-f9827603c3bd','https://url.mykeeta.com/kSnjDtIz','https://jahez.go.link/gBzCF','https://ninja.go.link/restaurants?restaurantId=29467'];
+const lunchNow=()=>{try{const h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',hourCycle:'h23'}).format(new Date());return h>=12&&h<17}catch(_){return null}};
+const lunchSt=t=>{const o=lunchNow();return o===null?'':`<span class="st ${o?'on':'off'}">${o?t.lunchOn:t.lunchOff}</span>`};
 const appLinks=t=>t.apps.map((n,i)=>`<a href="${esc(APPS[i])}" target="_blank" rel="noopener">${esc(n)}</a>`);
 document.addEventListener('click',e=>{const b=e.target.closest('#copyNum');if(!b)return;const t=T[lang],n=document.getElementById('cnote');
  const done=ok=>{n.textContent=ok?t.copied:t.copyFail;clearTimeout(n._t);n._t=setTimeout(()=>n.textContent='',6000)};
@@ -214,10 +221,10 @@ function render(){
   document.getElementById('tabs').innerHTML=M.map(s=>`<a href="#${s.id}" data-id="${s.id}">${pick(s.ar,s.en)}</a>`).join('');
   document.getElementById('menu').innerHTML=M.map(s=>{
     const intro=pick(s.introAr,s.introEn);
-    const head=`<h2>${pick(s.ar,s.en)}</h2>${intro?`<p class="intro">${intro}</p>`:''}`;
+    const head=`<h2>${pick(s.ar,s.en)}</h2>${intro?`<p class="intro">${intro}</p>`:''}${s.id==='offers'?`<p class="lunchnote"><span>${t.lunchNote}</span>${lunchSt(t)}</p>`:''}`;
     let body='';
     if(s.items) body=`<div class="offers">${s.items.map((it,i)=>{const k=s.id+i;all[k]={nm:pick(it[0],it[1]),ds:pick(it[4],it[5]),p:it[2],img:`img/${it[3]}.webp`,sq:false,c:it[6]};return `<button class="offer" data-k="${k}"><img class="rd" loading="lazy" src="img/${it[3]}.webp" alt=""><div class="nm"><b>${all[k].nm}</b><p>${all[k].ds}</p>${cal(it[6])}</div>${price(it[2])}</button>`}).join('')}</div>`;
-    if(s.offers) body=`<div class="offers">${s.offers.map((it,i)=>{const k=s.id+i;all[k]={nm:pick(it[0],it[1]),ds:pick(it[4],it[5]),p:it[2],img:`img/${it[3]}.jpg`,sq:true};return `<button class="offer" data-k="${k}"><img loading="lazy" src="img/${it[3]}.jpg" alt=""><div class="nm"><b>${all[k].nm}</b><p>${all[k].ds}</p></div>${price(it[2])}</button>`}).join('')}</div>`;
+    if(s.offers) body=`<div class="offers">${s.offers.map((it,i)=>{const k=s.id+i;all[k]={nm:pick(it[0],it[1]),ds:pick(it[4],it[5]),p:it[2],img:`img/${it[3]}.jpg`,sq:true,l:!!it[6]};return `<button class="offer${it[6]?' lunch':''}" data-k="${k}"><img loading="lazy" src="img/${it[3]}.jpg" alt=""><div class="nm">${it[6]?`<span class="lbadge">${t.lunchBadge}</span>`:''}<b>${all[k].nm}</b><p>${all[k].ds}</p></div>${price(it[2])}</button>`}).join('')}</div>`;
     if(s.lists) body=s.lists.map(([tt,rows])=>`<h3 class="sub">${pick(tt[0],tt[1])}</h3><div class="offers">${rows.map(r=>`<div class="offer">${r[3]?`<img class="dr" loading="lazy" src="img/${r[3]}.jpg" alt="">`:`<div class="tx">${r[1]}</div>`}<div class="nm"><b>${pick(r[0],r[1])}</b></div>${price(r[2])}</div>`).join('')}</div>`).join('');
     return `<section id="${s.id}">${head}${body}</section>`;
   }).join('');
@@ -230,7 +237,7 @@ function render(){
 }
 document.getElementById('menu').addEventListener('click',e=>{
   const b=e.target.closest('[data-k]');if(!b)return;const it=all[b.dataset.k];const t=T[lang];
-  dlg.innerHTML=`<div class="ph"><img class="${it.sq?'sq':''}" src="${it.img}" alt=""><button class="x" aria-label="${t.close}">×</button></div><div class="bd"><div class="hd"><h3>${it.nm}</h3>${dlg.__price(it.p)}</div><p class="ar">${it.ds}</p>${dlg.__cal(it.c)}</div>`;
+  dlg.innerHTML=`<div class="ph"><img class="${it.sq?'sq':''}" src="${it.img}" alt=""><button class="x" aria-label="${t.close}">×</button></div><div class="bd"><div class="hd"><h3>${it.nm}</h3>${dlg.__price(it.p)}</div>${it.l?`<p class="lunchnote"><span>${t.lunchBadge}</span>${lunchSt(t)}</p>`:''}<p class="ar">${it.ds}</p>${dlg.__cal(it.c)}</div>`;
   dlg.showModal();
 });
 document.getElementById('info').onclick=()=>{
