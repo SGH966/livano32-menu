@@ -107,6 +107,29 @@ dialog h3{margin:0;font-size:22px;line-height:1.25;flex:1}
 dialog h3 span{display:block;font-size:15px;color:var(--mute)}
 dialog .ar{margin:12px 0 4px;font-size:16px}
 dialog .en{margin:0;font-size:15px;color:var(--mute)}
+.offer{position:relative;cursor:pointer}
+.add{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--olive);color:#fff;font-size:24px;font-weight:800;line-height:1;display:grid;place-items:center;position:relative}
+.add.dim{background:#b9b49a}
+.add i{position:absolute;top:-6px;inset-inline-end:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font:800 12px/20px Cairo,sans-serif;font-style:normal;padding:0 5px}
+.cartbar{position:fixed;inset-inline:12px;bottom:12px;z-index:40;display:none;max-width:560px;margin:auto;border:0;border-radius:16px;background:#25d366;color:#fff;padding:12px 16px;font-weight:800;font-size:17px;box-shadow:0 8px 24px #0004;align-items:center;gap:10px}
+.cartbar.show{display:flex}.cartbar span{flex:1;text-align:start}
+body.hascart{padding-bottom:84px}
+.toast{position:fixed;inset-inline:16px;bottom:86px;z-index:60;max-width:520px;margin:auto;background:#1f2412;color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.addbig{width:100%;margin-top:14px;border:0;border-radius:14px;background:var(--olive);color:#fff;font-weight:800;font-size:17px;padding:12px}
+.addbig[disabled]{background:#b9b49a}
+#cartDlg .bd h3{margin:0 0 8px}
+.cl{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.cl .n{flex:1;font-weight:700;line-height:1.3}.cl .n small{display:block;color:var(--mute);font-weight:600}
+.cl .q{display:flex;align-items:center;gap:6px}
+.cl .q button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--olive);background:#fff;color:var(--olive);font-size:20px;font-weight:800;line-height:1}
+.cl .q b{min-width:20px;text-align:center}
+.ctot{display:flex;justify-content:space-between;font-size:19px;font-weight:800;margin:12px 0}
+#cartDlg label{display:block;font-weight:700;margin:10px 0 4px;font-size:15px}
+#cartDlg input,#cartDlg textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;background:#fff;color:#1f2412}
+.send{width:100%;margin-top:14px;border:0;border-radius:14px;background:#25d366;color:#fff;font-weight:800;font-size:18px;padding:13px}
+.clear{width:100%;margin-top:8px;border:0;background:transparent;color:var(--mute);font-weight:700;padding:8px;text-decoration:underline}
+.cwarn{color:#b71c1c;font-weight:700;font-size:14px;margin:6px 0 0}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
@@ -145,6 +168,9 @@ dialog .en{margin:0;font-size:15px;color:var(--mute)}
 </footer>
 <dialog id="dlg" aria-label="تفاصيل الصنف"></dialog>
 <dialog id="infoDlg" aria-label="معلومات المطعم"></dialog>
+<dialog id="cartDlg" aria-label="الطلب"></dialog>
+<button type="button" class="cartbar" id="cartbar"></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
 const M=[
@@ -189,13 +215,13 @@ orderApps:'اطلبنا من تطبيقك المفضّل',search:'اضغط عل�
 contact:'للطلب والاستفسار',follow:'تابعنا',snap:'سناب شات',tiktok:'تيك توك',call:'اتصال',whatsapp:'واتساب',copyNum:'نسخ الرقم',copied:'تم نسخ الرقم، الصقه في تطبيق الهاتف للاتصال',copyFail:'الرقم: 050 465 0084',addr:'السويدي الغربي، طريق المدينة المنورة، بجانب شاورما رايق',why:'ليش ليفانو 32؟',
 trust:['تخمير حتى 72 ساعة','طحين إيطالي فاخر','موزاريلا حقيقية','باستا إيطالية 100%'],rating:'★ تقييمنا 4.7 على خرائط Google',
 prices:'الأسعار بالريال السعودي',rights:'جميع الحقوق محفوظة SGH.TECH',cur:'ر.س',kcal:'سعرة حرارية',info:'معلومات المطعم',close:'إغلاق',details:'تفاصيل الصنف',
-hoursL:'ساعات العمل:',hoursV:'يوميًا من 11 صباحًا حتى 3 فجرًا',orderL:'للطلب:',locL:'الموقع:',appsL:'اطلبنا من:',name:'ليفانو 32',other:'English',otherLang:'en'},
+hoursL:'ساعات العمل:',hoursV:'يوميًا من 11 صباحًا حتى 3 فجرًا',orderL:'للطلب:',locL:'الموقع:',appsL:'اطلبنا من:',name:'ليفانو 32',other:'English',otherLang:'en',add:'أضف إلى الطلب',added:'أُضيف إلى طلبك',viewCart:'عرض الطلب',cart:'طلبك',total:'الإجمالي',nameL:'الاسم (اختياري)',noteL:'ملاحظات (اختياري)',notePh:'مثلًا: بدون بصل، استلام من المطعم',send:'إرسال الطلب عبر واتساب',clear:'إفراغ الطلب',empty:'طلبك فارغ',lunchOnly:'عروض الغداء متاحة من 12 ظهرًا إلى 5 مساءً فقط',lunchRemove:'احذف عروض الغداء من طلبك، فهي متاحة من 12 ظهرًا إلى 5 مساءً فقط',msgHead:'طلب جديد من منيو ليفانو 32',msgName:'الاسم',msgNote:'ملاحظات',addA:'إضافة',remA:'إنقاص'},
 en:{open:'Open daily, 11 am to 3 am',slogan:'Wood-fired Neapolitan pizza',sub:'From the heart of Naples to the heart of Riyadh',
 orderApps:'Order from your favourite app',search:'Tap an app to open our page:',apps:['HungerStation','Keeta','Jahez','Ninja'],lunchNote:'Lunch offers are available daily from 12 pm to 5 pm only',lunchBadge:'Lunch offer · 12 pm - 5 pm',lunchOn:'Available now',lunchOff:'Not available now',soon:'Coming soon: direct delivery from the restaurant',
 contact:'Orders and enquiries',follow:'Follow us',snap:'Snapchat',tiktok:'TikTok',call:'Call',whatsapp:'WhatsApp',copyNum:'Copy number',copied:'Number copied. Paste it in your phone app to call.',copyFail:'The number is 050 465 0084',addr:'Al Suwaidi Al Gharbi, Madinah Road, next to Shawarma Rayeq',why:'Why Livano 32?',
 trust:['Fermented up to 72 hours','Premium Italian flour','Real mozzarella','100% Italian pasta'],rating:'★ Rated 4.7 on Google Maps',
 prices:'Prices in Saudi riyals',rights:'All rights reserved SGH.TECH',cur:'SAR',kcal:'kcal',info:'Restaurant info',close:'Close',details:'Item details',
-hoursL:'Hours:',hoursV:'Daily, 11 am to 3 am',orderL:'Phone:',locL:'Location:',appsL:'Order on:',name:'Livano 32',other:'عربي',otherLang:'ar'}};
+hoursL:'Hours:',hoursV:'Daily, 11 am to 3 am',orderL:'Phone:',locL:'Location:',appsL:'Order on:',name:'Livano 32',other:'عربي',otherLang:'ar',add:'Add to order',added:'Added to your order',viewCart:'View order',cart:'Your order',total:'Total',nameL:'Name (optional)',noteL:'Notes (optional)',notePh:'For example: no onion, pick up at the restaurant',send:'Send order on WhatsApp',clear:'Clear order',empty:'Your order is empty',lunchOnly:'Lunch offers are available from 12 pm to 5 pm only',lunchRemove:'Remove the lunch offers from your order: they are available from 12 pm to 5 pm only',msgHead:'New order from the Livano 32 menu',msgName:'Name',msgNote:'Notes',addA:'Add',remA:'Remove'}};
 let lang='ar';try{const v=localStorage.getItem('livano32-lang');if(v==='en'||v==='ar')lang=v}catch(e){}
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const all={};let spy=null;
@@ -224,9 +250,9 @@ function render(){
     const intro=pick(s.introAr,s.introEn);
     const head=`<h2>${pick(s.ar,s.en)}</h2>${intro?`<p class="intro">${intro}</p>`:''}${s.id==='offers'?`<p class="lunchnote"><span>${t.lunchNote}</span>${lunchSt(t)}</p>`:''}`;
     let body='';
-    if(s.items) body=`<div class="offers">${s.items.map((it,i)=>{const k=s.id+i;all[k]={nm:pick(it[0],it[1]),ds:pick(it[4],it[5]),p:it[2],img:`img/${it[3]}.webp`,sq:false,c:it[6]};return `<button class="offer" data-k="${k}"><img class="rd" loading="lazy" src="img/${it[3]}.webp" alt=""><div class="nm"><b>${all[k].nm}</b><p>${all[k].ds}</p>${cal(it[6])}</div>${price(it[2])}</button>`}).join('')}</div>`;
-    if(s.offers) body=`<div class="offers">${s.offers.map((it,i)=>{const k=s.id+i;all[k]={nm:pick(it[0],it[1]),ds:pick(it[4],it[5]),p:it[2],img:`img/${it[3]}.jpg`,sq:true,l:!!it[6]};return `<button class="offer${it[6]?' lunch':''}" data-k="${k}"><img loading="lazy" src="img/${it[3]}.jpg" alt=""><div class="nm">${it[6]?`<span class="lbadge">${t.lunchBadge}</span>`:''}<b>${all[k].nm}</b><p>${all[k].ds}</p></div>${price(it[2])}</button>`}).join('')}</div>`;
-    if(s.lists) body=s.lists.map(([tt,rows])=>`<h3 class="sub">${pick(tt[0],tt[1])}</h3><div class="offers">${rows.map(r=>`<div class="offer">${r[3]?`<img class="dr" loading="lazy" src="img/${r[3]}.jpg" alt="">`:`<div class="tx">${r[1]}</div>`}<div class="nm"><b>${pick(r[0],r[1])}</b></div>${price(r[2])}</div>`).join('')}</div>`).join('');
+    if(s.items) body=`<div class="offers">${s.items.map((it,i)=>{const k=s.id+i;all[k]={nm:pick(it[0],it[1]),ar:it[0],en:it[1],ds:pick(it[4],it[5]),p:it[2],img:`img/${it[3]}.webp`,sq:false,c:it[6]};return `<div class="offer" data-k="${k}" role="button" tabindex="0"><img class="rd" loading="lazy" src="img/${it[3]}.webp" alt=""><div class="nm"><b>${all[k].nm}</b><p>${all[k].ds}</p>${cal(it[6])}</div>${price(it[2])}${addB(k)}</div>`}).join('')}</div>`;
+    if(s.offers) body=`<div class="offers">${s.offers.map((it,i)=>{const k=s.id+i;all[k]={nm:pick(it[0],it[1]),ar:it[0],en:it[1],ds:pick(it[4],it[5]),p:it[2],img:`img/${it[3]}.jpg`,sq:true,l:!!it[6]};return `<div class="offer${it[6]?' lunch':''}" data-k="${k}" role="button" tabindex="0"><img loading="lazy" src="img/${it[3]}.jpg" alt=""><div class="nm">${it[6]?`<span class="lbadge">${t.lunchBadge}</span>`:''}<b>${all[k].nm}</b><p>${all[k].ds}</p></div>${price(it[2])}${addB(k)}</div>`}).join('')}</div>`;
+    if(s.lists) body=s.lists.map(([tt,rows],gi)=>`<h3 class="sub">${pick(tt[0],tt[1])}</h3><div class="offers">${rows.map((r,ri)=>{const k=s.id+gi+'_'+ri;all[k]={nm:pick(r[0],r[1]),ar:r[0],en:r[1],p:r[2],li:1};return `<div class="offer" style="cursor:default">${r[3]?`<img class="dr" loading="lazy" src="img/${r[3]}.jpg" alt="">`:`<div class="tx">${r[1]}</div>`}<div class="nm"><b>${pick(r[0],r[1])}</b></div>${price(r[2])}${addB(k)}</div>`}).join('')}</div>`).join('');
     return `<section id="${s.id}">${head}${body}</section>`;
   }).join('');
   dlg.__price=price;dlg.__cal=cal;
@@ -235,10 +261,12 @@ function render(){
   spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){tabs.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id));const a=tabs.find(a=>a.dataset.id===e.target.id);a&&a.scrollIntoView({block:'nearest',inline:'center'})}},{rootMargin:'-80px 0px -65% 0px'});
   document.querySelectorAll('main section').forEach(x=>spy.observe(x));
   tabs[0].classList.add('on');
+  if(typeof refresh==='function')try{refresh()}catch(_){}
 }
 document.getElementById('menu').addEventListener('click',e=>{
-  const b=e.target.closest('[data-k]');if(!b)return;const it=all[b.dataset.k];const t=T[lang];
-  dlg.innerHTML=`<div class="ph"><img class="${it.sq?'sq':''}" src="${it.img}" alt=""><button class="x" aria-label="${t.close}">×</button></div><div class="bd"><div class="hd"><h3>${it.nm}</h3>${dlg.__price(it.p)}</div>${it.l?`<p class="lunchnote"><span>${t.lunchBadge}</span>${lunchSt(t)}</p>`:''}<p class="ar">${it.ds}</p>${dlg.__cal(it.c)}</div>`;
+  const ad=e.target.closest('[data-add]');if(ad){addItem(ad.dataset.add);return}
+  const b=e.target.closest('[data-k]');if(!b||all[b.dataset.k].li)return;const it=all[b.dataset.k];const t=T[lang];
+  dlg.innerHTML=`<div class="ph"><img class="${it.sq?'sq':''}" src="${it.img}" alt=""><button class="x" aria-label="${t.close}">×</button></div><div class="bd"><div class="hd"><h3>${it.nm}</h3>${dlg.__price(it.p)}</div>${it.l?`<p class="lunchnote"><span>${t.lunchBadge}</span>${lunchSt(t)}</p>`:''}<p class="ar">${it.ds}</p>${dlg.__cal(it.c)}${it.l&&lunchNow()===false?`<button type="button" class="addbig" disabled>${t.lunchOnly}</button>`:`<button type="button" class="addbig" data-add="${b.dataset.k}">+ ${t.add}</button>`}</div>`;
   dlg.showModal();
 });
 document.getElementById('info').onclick=()=>{
@@ -248,12 +276,48 @@ document.getElementById('info').onclick=()=>{
 };
 function A2(sep){return lang==='ar'?'، ':sep}
 for(const d of [dlg,info]) d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x'))d.close()});
+const WA='966504650084';let cart={};try{cart=JSON.parse(localStorage.getItem('livano32-cart')||'{}')||{}}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem('livano32-cart',JSON.stringify(cart))}catch(e){}};
+const cartbar=document.getElementById('cartbar'),cdlg=document.getElementById('cartDlg'),toastEl=document.getElementById('toast');
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.classList.remove('show'),2600)}
+function lines(){return Object.entries(cart).filter(([k,q])=>all[k]&&q>0).map(([k,q])=>({k,q,it:all[k]}))}
+function sum(){return lines().reduce((a,l)=>a+l.q*l.it.p,0)}
+function addB(k){const it=all[k],t=T[lang],q=cart[k]||0,off=it.l&&lunchNow()===false;return `<button type="button" class="add${off?' dim':''}" data-add="${k}" aria-label="${esc(t.add)}: ${esc(it.nm)}">+${q?`<i>${q}</i>`:''}</button>`}
+function refresh(){const t=T[lang],n=lines().reduce((a,l)=>a+l.q,0);
+  document.body.classList.toggle('hascart',n>0);cartbar.classList.toggle('show',n>0);
+  cartbar.innerHTML=`<span>${t.viewCart} (${n})</span><b>${sum()} ${t.cur}</b>`;
+  document.querySelectorAll('.add[data-add]').forEach(b=>{const q=cart[b.dataset.add]||0;b.innerHTML='+'+(q?`<i>${q}</i>`:'')});
+  if(cdlg.open)drawCart();}
+function addItem(k){const it=all[k],t=T[lang];if(!it)return;
+  if(it.l&&lunchNow()===false){toast(t.lunchOnly);return}
+  cart[k]=(cart[k]||0)+1;save();refresh();if(!cdlg.open)toast(`${t.added}: ${it.nm}`)}
+function drawCart(){const t=T[lang],L=lines(),nm=cdlg.querySelector('#cn')?.value||'',nt=cdlg.querySelector('#cnote2')?.value||'';
+  const bad=L.some(l=>l.it.l)&&lunchNow()===false;
+  cdlg.innerHTML=`<div class="bd"><div class="hd"><h3>${t.cart}</h3><button class="x" style="position:static;background:var(--card2);color:var(--ink)" aria-label="${t.close}">×</button></div>${L.length?L.map(l=>`<div class="cl"><div class="n">${esc(l.it.nm)}<small>${l.it.p} ${t.cur}${l.it.l?' · '+t.lunchBadge:''}</small></div><div class="q"><button type="button" data-dec="${l.k}" aria-label="${t.remA}">−</button><b>${l.q}</b><button type="button" data-inc="${l.k}" aria-label="${t.addA}">+</button></div></div>`).join('')+`<div class="ctot"><span>${t.total}</span><span>${sum()} ${t.cur}</span></div><label for="cn">${t.nameL}</label><input id="cn" autocomplete="name"><label for="cnote2">${t.noteL}</label><textarea id="cnote2" rows="2" placeholder="${esc(t.notePh)}"></textarea>${bad?`<p class="cwarn">${t.lunchRemove}</p>`:''}<button type="button" class="send" id="sendWa" ${bad?'disabled style="background:#b9b49a"':''}>${t.send}</button><button type="button" class="clear" id="clearCart">${t.clear}</button>`:`<p>${t.empty}</p>`}</div>`;
+  const a=cdlg.querySelector('#cn'),b=cdlg.querySelector('#cnote2');if(a)a.value=nm;if(b)b.value=nt;}
+cartbar.onclick=()=>{drawCart();cdlg.showModal()};
+cdlg.addEventListener('click',e=>{
+  if(e.target===cdlg||e.target.closest('.x')){cdlg.close();return}
+  const i=e.target.closest('[data-inc]'),d=e.target.closest('[data-dec]');
+  if(i){addItem(i.dataset.inc);return}
+  if(d){const k=d.dataset.dec;cart[k]=(cart[k]||0)-1;if(cart[k]<=0)delete cart[k];save();refresh();if(!lines().length)cdlg.close();return}
+  if(e.target.closest('#clearCart')){cart={};save();refresh();cdlg.close();return}
+  if(e.target.closest('#sendWa')){const t=T[lang],L=lines();if(!L.length)return;
+    if(L.some(l=>l.it.l)&&lunchNow()===false){toast(t.lunchRemove);return}
+    const nm=cdlg.querySelector('#cn').value.trim(),nt=cdlg.querySelector('#cnote2').value.trim();
+    const row=l=>`${l.q} × ${lang==='ar'?l.it.ar:l.it.en+' ('+l.it.ar+')'} = ${l.q*l.it.p} ${t.cur}`;
+    const msg=[t.msgHead,nm?`${t.msgName}: ${nm}`:'','',...L.map(row),'',`${t.total}: ${sum()} ${t.cur}`,nt?`${t.msgNote}: ${nt}`:''].filter((x,j,a)=>x!==''||(a[j-1]!==''&&j>0)).join('\n');
+    const url=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    const w=window.open(url,'_blank','noopener');if(!w)location.href=url;}
+});
+document.getElementById('menu').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.offer[data-k][tabindex]')){e.preventDefault();e.target.click()}});
+dlg.addEventListener('click',e=>{const ad=e.target.closest('[data-add]');if(ad){addItem(ad.dataset.add);dlg.close()}});
 document.getElementById('lang').onclick=()=>{
   lang=lang==='ar'?'en':'ar';try{localStorage.setItem('livano32-lang',lang)}catch(e){}
-  if(dlg.open)dlg.close();if(info.open)info.close();
+  if(dlg.open)dlg.close();if(info.open)info.close();if(cdlg.open)cdlg.close();
   render();window.scrollTo({top:0});
 };
-render();
+render();refresh();
 }
 </script>
 </body>
