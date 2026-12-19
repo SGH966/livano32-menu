@@ -371,13 +371,14 @@ cdlg.addEventListener('click',async e=>{
     if(cust.mode==='delivery'){if(!cust.loc&&!ad)return fail(t.locErr,'#caddr');
       await loadDel();if(delivery===false){cerr=t.delOff;drawCart();return}}
     cerr='';locMsg='';drawCart();
-    const row=l=>`${l.q} × ${lang==='ar'?l.it.ar:l.it.en+' ('+l.it.ar+')'} = ${l.q*l.it.p} ${t.cur}`;
+    const E=T.en,enOf=(L2,v,o)=>v==='other'?(o||'').trim():((L2.find(c=>c[1]===v)||[])[1]||'');
+    const row=l=>`${l.q} x ${l.it.en} = ${l.q*l.it.p} ${E.cur}`;
     const dl=cust.mode==='delivery';
-    const head=[t.msgHead,`${t.msgName}: ${nm}`,`${t.msgMode}: ${dl?t.delivery:cust.mode==='car'?t.carPick:t.pickup}`];
-    if(cust.mode==='car'){const l=plL(cust.pl);head.push(`${t.msgCar}: ${nameOf(CARS,cust.car,cust.carO)} - ${nameOf(COLORS,cust.col,cust.colO)}`,`${t.msgPlate}: ${l} ${plN(cust.pn)} (${plAr(l)})`)}
-    if(dl&&cust.loc)head.push(`${t.msgLoc}: https://maps.google.com/?q=${cust.loc}`);
-    if(dl&&ad)head.push(`${t.msgAddr}: ${ad}`);
-    const msg=[...head,'',...L.map(row),'',`${t.total}: ${sum()} ${t.cur}`,...(nt?[`${t.msgNote}: ${nt}`]:[])].join('\n');
+    const head=[E.msgHead,`${E.msgName}: ${nm}`,`${E.msgMode}: ${dl?E.delivery:cust.mode==='car'?E.carPick:E.pickup}`];
+    if(cust.mode==='car'){const l=plL(cust.pl);head.push(`${E.msgCar}: ${enOf(CARS,cust.car,cust.carO)} - ${enOf(COLORS,cust.col,cust.colO)}`,`${E.msgPlate}: ${l} ${plN(cust.pn)}`)}
+    if(dl&&cust.loc)head.push(`${E.msgLoc}: https://maps.google.com/?q=${cust.loc}`);
+    if(dl&&ad)head.push(`${E.msgAddr}: ${ad}`);
+    const msg=[...head,'',...L.map(row),'',`${E.total}: ${sum()} ${E.cur}`,...(nt?[`${E.msgNote}: ${nt}`]:[])].join('\n');
     const url=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
     location.href=url;}
 });
